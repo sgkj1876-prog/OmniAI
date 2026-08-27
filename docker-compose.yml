@@ -1,0 +1,10 @@
+services:
+  omniai-backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
+    volumes:
+      - ./backend/data:/app/data
